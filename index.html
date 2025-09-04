@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos Técnicos - Etec Darcy Pereira de Moraes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <header class="header-container">
+        <h1>Cursos Técnicos - Etec Darcy Pereira de Moraes</h1>
+        <p>Itapetininga / SP</p>
+    </header>
+
+    <main class="main-container">
+        <section class="course-card">
+            <h2>Informática para Internet</h2>
+            <img src="https://www.santanderopenacademy.com/pt_br/blog/Conhecimentos-de-informatica/_jcr_content/root/hero/imageDesktopLG.coreimg.jpeg/1711396526923/conhecimentos-de-informatica-1.jpeg
+" alt="Código de programação em uma tela">
+            <p>O técnico em Informática para Internet cria e mantém sites e aplicativos web, integrando design, banco de dados e programação para a internet.</p>
+            <div id="informatica-details" class="course-details">
+                <hr>
+                <h3>Áreas de Atuação:</h3>
+                <ul>
+                    <li>Desenvolvimento Web (Front-end e Back-end)</li>
+                    <li>Banco de Dados (SQL e NoSQL)</li>
+                    <li>Design de Interfaces (UI/UX)</li>
+                    <li>Criação de APIs e Sistemas Web</li>
+                </ul>
+                <p>O curso prepara o aluno para ser um profissional completo no ecossistema da web, desde a criação visual até a programação por trás dos sistemas.</p>
+            </div>
+            <a href="#" class="details-button" data-target="informatica-details">Detalhes</a>
+        </section>
+
+        <section class="course-card">
+            <h2>Desenvolvimento de Sistemas</h2>
+            <img src="https://img.odcdn.com.br/wp-content/uploads/2021/07/placa-mae-computador.jpg" alt="Design de um circuito eletrônico">
+            <p>O técnico em Desenvolvimento de Sistemas projeta, codifica e implementa sistemas computacionais, solucionando problemas e automatizando processos em diversas áreas.</p>
+            <div id="sistemas-details" class="course-details">
+                <hr>
+                <h3>Áreas de Atuação:</h3>
+                <ul>
+                    <li>Desenvolvimento de Software (Desktop e Mobile)</li>
+                    <li>Análise e Projeto de Sistemas</li>
+                    <li>Sistemas de Gestão Empresarial (ERP)</li>
+                    <li>Automação de Processos</li>
+                </ul>
+                <p>O curso foca em lógica de programação e arquitetura de software, permitindo ao aluno criar soluções robustas para empresas e indústrias.</p>
+            </div>
+            <a href="#" class="details-button" data-target="sistemas-details">Detalhes</a>
+        </section>
+    </main>
+
+    <footer class="footer-container">
+        <p>2025 Etec Darcy Pereira de Moraes</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.details-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = button.getAttribute('data-target');
+                const details = document.getElementById(targetId);
+                details.classList.toggle('active');
+                if (details.classList.contains('active')) {
+                    button.textContent = 'Ocultar Detalhes';
+                } else {
+                    button.textContent = 'Detalhes';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

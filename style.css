@@ -1,0 +1,192 @@
+:root {
+    --dark-bg: #121212;
+    --card-bg: #1E1E1E;
+    --text-light: #E0E0E0;
+    --text-main: #FFFFFF;
+    --accent-blue: #00A3FF;
+    --accent-blue-hover: #007ACC;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--text-light);
+
+    background-color: var(--dark-bg);
+    background-image:
+        url('https://www.transparenttextures.com/patterns/circuit-board-64.png'),
+        linear-gradient(rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.95)),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(0, 163, 255, 0.03),
+            rgba(0, 163, 255, 0.03) 2px,
+            transparent 2px,
+            transparent 20px
+        );
+}
+
+/* Header Section */
+.header-container {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    text-align: center;
+    padding: 2.5rem 0;
+    box-shadow: 0 4px 10px var(--shadow-color);
+     font-family: 'Orbitron', sans-serif;
+}
+
+.header-container h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--accent-blue);
+}
+
+.header-container p {
+    margin: 0.5rem 0 0;
+    font-size: 1.2rem;
+}
+
+/* Main Content Section */
+.main-container {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.course-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0, 163, 255, 0.2);
+     display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+/* Estilo para as imagens */
+.course-card img {
+    width: 100%;
+    max-width: 300px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--accent-blue);
+    display: block;
+    margin: 0 auto 1.5rem;
+}
+
+.course-card h2 {
+    color: var(--accent-blue);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+     font-family: 'Orbitron', sans-serif;
+}
+
+.course-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.details-button {
+    display: inline-block;
+    background-color: var(--accent-blue);
+    color: var(--text-main);
+    padding: 0.8rem 2.5rem;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 2px 10px rgba(0, 163, 255, 0.4);
+}
+
+.details-button:hover {
+    background-color: var(--accent-blue-hover);
+    transform: translateY(-2px);
+}
+
+/* Estilo para o conteúdo de detalhes */
+.course-details {
+    display: none;
+    text-align: left;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0, 163, 255, 0.2);
+}
+
+/* Classe para mostrar o conteúdo */
+.course-details.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.course-details h3 {
+    color: var(--accent-blue);
+    margin-top: 0;
+}
+
+.course-details ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.course-details ul li::before {
+    content: "•";
+    color: var(--accent-blue);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* Animação */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer Section */
+.footer-container {
+    background-color: var(--card-bg);
+    color: var(--text-light);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(0, 163, 255, 0.2);
+}
+
+.footer-container p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Ajustes responsivos para telas maiores */
+@media (min-width: 768px) {
+    .main-container {
+        flex-direction: row;
+        justify-content: center;
+        gap: 3rem;
+        /* NOVA LINHA: garante que os itens flex tenham a mesma altura */
+        align-items: stretch; 
+    }
+
+    .course-card {
+        max-width: 450px;
+    }
+}
